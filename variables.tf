@@ -47,6 +47,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.digital_twins_time_series_database_connections : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.digital_twins_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.digital_twins_time_series_database_connections : (
         can(regex("^[a-zA-Z0-9]([-._a-zA-Z0-9]{0,254}[a-zA-Z0-9])?$", v.eventhub_name))
       )
     ])
@@ -55,10 +63,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.digital_twins_time_series_database_connections : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.eventhub_namespace_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.digital_twins_time_series_database_connections : (
         length(v.eventhub_namespace_endpoint_uri) > 0
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.digital_twins_time_series_database_connections : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.kusto_cluster_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
   }
   validation {
     condition = alltrue([
@@ -92,6 +116,5 @@ EOT
     ])
     error_message = "all of: must not consist of whitespaces only; may only contain letters, digits, underscores, spaces, dashes and dots; must be between 0 and 1024 characters"
   }
-  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
